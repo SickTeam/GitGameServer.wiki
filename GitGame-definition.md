@@ -1,3 +1,4 @@
+```
 POST /game
   send: { owner: "sw701e14", repo: "report", username: "mikaelec" }
   return: { gameid: "hash", userid: "hash2" }
@@ -33,3 +34,4 @@ GET /game/{gameid}/rounds/{round}/guesses
   return: [ { name: "mikaelec", hasguess: true, guess: "mikaelec" } ]
 GET /game/{gameid}/rounds/{round}
   return: { message: "blah", linesadd: 14, linesremove: 10, comitter: "mikaelec" }
+```

@@ -1,0 +1,35 @@
+POST /game
+  send: { owner: "sw701e14", repo: "report", username: "mikaelec" }
+  return: { gameid: "hash", userid: "hash2" }
+
+GET /game/{gameid}/setup
+  send: 
+  return: { contributors: [ { name: "mikaelec", active: true }, ... ], includemerges: false, lowercase: false }
+PUT /game/{gameid}/setup
+  as above...
+
+POST /game/{gameid}/players
+  send: { username: "stufkan" }
+  return: { userid: "hash3" }
+
+GET /game/{gameid}/messages
+  If-Modified-Since: 07-09-2015 17:15:02
+  return: { timestamp: 07-09-2015 17:16:01, messages: [  ] }
+
+MESSAGES BROOWH!!!!.!
+{ name: "setup", url: "/game/{gameid}/setup", resource: { lowercase: true } }
+{ name: "players", url: "/game/{gameid}/players", resource: { username: "malte" } }
+{ name: "roundstart", url: "/game/{gameid}/rounds/2", resource: { round: 2 } }
+{ name: "roundguess", url: "/game/{gameid}/rounds/2/guesses", resource: { username: "hans" } }
+{ name: "rounddone", url: "/game/{gameid}/rounds/2" }
+
+GET /game/{gameid}/state
+PUT /game/{gameid}/state
+  send: { state: "start" }
+
+POST /game/{gameid}/rounds/{round}/guesses
+  send: { guess: "mikaelec" }
+GET /game/{gameid}/rounds/{round}/guesses
+  return: [ { name: "mikaelec", hasguess: true, guess: "mikaelec" } ]
+GET /game/{gameid}/rounds/{round}
+  return: { message: "blah", linesadd: 14, linesremove: 10, comitter: "mikaelec" }

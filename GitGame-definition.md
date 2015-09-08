@@ -1,6 +1,6 @@
 ```
 POST /game
-  send: { owner: "sw701e14", repo: "report", username: "mikaelec" }
+  send: { owner: "sw701e14", repo: "code", username: "name", token: "abcdefghijlkmnopqrstuvwxyz" }
   return: { gameid: "hash", userid: "hash2" }
 
 GET /game/{gameid}/setup

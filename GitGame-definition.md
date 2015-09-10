@@ -5,7 +5,7 @@ POST /game
 
 GET /game/{gameid}/setup
   send: 
-  return: { contributors: [ { name: "mikaelec", active: true }, ... ], includemerges: false, lowercase: false }
+  return: { contributors: [ { name: "mikaelec", active: true }, ... ], excludemerges: true, lowercase: false }
 PUT /game/{gameid}/setup
   as above...
 

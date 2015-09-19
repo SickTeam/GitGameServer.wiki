@@ -30,7 +30,7 @@ MESSAGES BROOWH!!!!.!
 
 GET /game/{gameid}/state
 PUT /game/{gameid}/state
-  send: { state: "start" }
+  send: { state: "started" }
 
 POST /game/{gameid}/rounds/{round}/guesses
   send: { guess: "mikaelec" }

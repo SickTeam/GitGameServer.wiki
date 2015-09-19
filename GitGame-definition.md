@@ -9,6 +9,10 @@ GET /game/{gameid}/setup
 PUT /game/{gameid}/setup
   as above...
 
+GET /game/{gameId}/players
+  send:
+  return: [{ username: "stufkan" }, { username: "deaddog" }]
+
 POST /game/{gameid}/players
   send: { username: "stufkan" }
   return: { userid: "hash3" }

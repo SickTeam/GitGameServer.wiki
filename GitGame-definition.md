@@ -19,9 +19,10 @@ POST /game/{gameid}/players
 
 GET /game/{gameid}/messages
   If-Modified-Since: 07-09-2015 17:15:02
-  return: { timestamp: 07-09-2015 17:16:01, messages: [  ] }
+  return: { messages: [  ] }
 
 MESSAGES
+All messages have {... timestamp: 07-09-2015 17:16:01 ...}
 { name: 'state', url: '/game/{gameId}/state, resource: { state: 'started', round: 1 } }
 { name: "setup", url: "/game/{gameid}/setup", resource: { lowercase: true } }
 { name: "players", url: "/game/{gameid}/players", resource: { username: "malte" } }

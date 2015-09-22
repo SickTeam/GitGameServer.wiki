@@ -22,7 +22,7 @@ GET /game/{gameid}/messages
   return: { timestamp: 07-09-2015 17:16:01, messages: [  ] }
 
 MESSAGES
-{ name: 'state', url: '/game/{gameId}/state, resource: { state: 'started' } }
+{ name: 'state', url: '/game/{gameId}/state, resource: { state: 'started', round: 1 } }
 { name: "setup", url: "/game/{gameid}/setup", resource: { lowercase: true } }
 { name: "players", url: "/game/{gameid}/players", resource: { username: "malte" } }
 { name: "roundstart", url: "/game/{gameid}/rounds/2", resource: { round: 2 } }
@@ -35,7 +35,7 @@ PUT /game/{gameid}/state
 
 STATES
 { state: 'setup' }
-{ state: 'started' }
+{ state: 'started', round: 1 }
 { state: 'finished' }
 
 POST /game/{gameid}/rounds/{round}/guesses

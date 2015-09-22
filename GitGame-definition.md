@@ -27,7 +27,7 @@ MESSAGES
 { name: "players", url: "/game/{gameid}/players", resource: { username: "malte" } }
 { name: "roundstart", url: "/game/{gameid}/rounds/2", resource: { round: 2 } }
 { name: "roundguess", url: "/game/{gameid}/rounds/2/guesses", resource: { username: "hans" } }
-{ name: "rounddone", url: "/game/{gameid}/rounds/2" }
+{ name: "rounddone", url: "/game/{gameid}/rounds/2", resource: { round: 2 } }
 
 GET /game/{gameid}/state
 PUT /game/{gameid}/state

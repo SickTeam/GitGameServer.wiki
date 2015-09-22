@@ -21,7 +21,8 @@ GET /game/{gameid}/messages
   If-Modified-Since: 07-09-2015 17:15:02
   return: { timestamp: 07-09-2015 17:16:01, messages: [  ] }
 
-MESSAGES BROOWH!!!!.!
+MESSAGES
+{ name: 'state', url: '/game/{gameId}/state, resource: { state: 'started' } }
 { name: "setup", url: "/game/{gameid}/setup", resource: { lowercase: true } }
 { name: "players", url: "/game/{gameid}/players", resource: { username: "malte" } }
 { name: "roundstart", url: "/game/{gameid}/rounds/2", resource: { round: 2 } }
@@ -31,6 +32,11 @@ MESSAGES BROOWH!!!!.!
 GET /game/{gameid}/state
 PUT /game/{gameid}/state
   send: { state: "started" }
+
+STATES
+{ state: 'setup' }
+{ state: 'started' }
+{ state: 'finished' }
 
 POST /game/{gameid}/rounds/{round}/guesses
   send: { guess: "mikaelec" }

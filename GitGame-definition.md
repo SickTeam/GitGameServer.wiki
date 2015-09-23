@@ -25,7 +25,7 @@ MESSAGES
 All messages have {... timestamp: 07-09-2015 17:16:01 ...}
 { name: 'state', url: "/game/{gameId}/state", resource: { state: "started", round: 1 } }
 { name: "setup", url: "/game/{gameid}/setup", resource: { lowercase: true } }
-{ name: "players", url: "/game/{gameid}/players", resource: { username: "malte" } }
+{ name: "player", url: "/game/{gameid}/players", resource: { username: "malte" } }
 { name: "roundstart", url: "/game/{gameid}/rounds/2", resource: { round: 2 } }
 { name: "roundguess", url: "/game/{gameid}/rounds/2/guesses", resource: { username: "hans" } }
 { name: "rounddone", url: "/game/{gameid}/rounds/2", resource: { round: 2 } }

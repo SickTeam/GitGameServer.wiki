@@ -1,17 +1,46 @@
+###Creating games
+Create a new game by posting the owner of the repository, the name of the repository, your username and a GitHub access token that can be used to retrieve commits:
+
+    POST /game
+    send:
+      {
+        owner: "sw701e14",
+        repo: "code",
+        username: "name",
+        token: "abcdefghijlkmnopqrstuvwxyz"
+      }
+    return:
+      {
+        gameId: "hash",
+        userId: "hash2"
+      }
+
+The `gameId` can be used by other players to join the game.
+The `userId` should be supplied as authentication when sending requests to the server.
+
+###Authentication
+blah blah blah
+
+###Game state
+The state of a game can be retrieved provided you have the `gameId`.
+You do not have to be part of a game to retrieve its state - no authentication is required.
+
+The state can only be set by the game creator (requiring authentication) and can only by set to the `started` state.
+This can only happen when the game is in the `setup` state.
+
+    GET /game/{gameId}/state
+    return one of:
+      { state: 'setup' }
+      { state: 'started' }
+      { state: 'finished' }
+
+    PUT /game/{gameId}/state
+    send:
+      { state: "started" }
+
 ```
-POST /game
-  send: { owner: "sw701e14", repo: "code", username: "name", token: "abcdefghijlkmnopqrstuvwxyz" }
-  return: { gameId: "hash", userId: "hash2" }
-
-GET /game/{gameId}/setup
-  send: 
-  return: { contributors: [ { name: "mikaelec", active: true }, ... ], excludeMerges: true, lowerCase: false }
 PUT /game/{gameId}/setup
-  as above...
-
-GET /game/{gameId}/players
-  send:
-  return: [{ username: "stufkan" }, { username: "deaddog" }]
+  return: { contributors: [ { name: "mikaelec", active: true }, ... ], excludeMerges: true, lowerCase: false }
 
 POST /game/{gameId}/players
   send: { username: "stufkan" }
@@ -25,19 +54,10 @@ MESSAGES
 All messages have {... timestamp: 07-09-2015 17:16:01 ...}
 { name: 'state', url: "/game/{gameId}/state", resource: { state: "started" } }
 { name: "setup", url: "/game/{gameId}/setup", resource: { lowerCase: true } }
-{ name: "player", url: "/game/{gameId}/players", resource: { username: "malte" } }
+{ name: "player", url: "/game/{gameId}/players", resource: { usernames: [ "malte", "john" ] } }
 { name: "roundstart", url: "/game/{gameId}/rounds/2", resource: { round: 2 } }
 { name: "roundguess", url: "/game/{gameId}/rounds/2/guesses", resource: { username: "hans" } }
 { name: "rounddone", url: "/game/{gameId}/rounds/2", resource: { round: 2 } }
-
-GET /game/{gameId}/state
-PUT /game/{gameId}/state
-  send: { state: "started" }
-
-STATES
-{ state: 'setup' }
-{ state: 'started', round: 1 }
-{ state: 'finished' }
 
 POST /game/{gameId}/rounds/{round}/guesses
   send: { guess: "mikaelec" }

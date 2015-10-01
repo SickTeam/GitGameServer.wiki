@@ -1,4 +1,4 @@
-###Creating games
+###Creating a Game
 Create a new game by posting the owner of the repository, the name of the repository, your username and a GitHub access token that can be used to retrieve commits:
 
     POST /game
@@ -16,12 +16,26 @@ Create a new game by posting the owner of the repository, the name of the reposi
       }
 
 The `gameId` can be used by other players to join the game.
-The `userId` should be supplied as authentication when sending requests to the server.
+In fact, any operation regarding a game requires the `gameId` in order to identify the game.
+The `userId` should be supplied as authentication when sending requests to the server after creating a game.
+
+###Joining a Game
+A game can be joined by posting a username to a game.
+To do this the `gameId` is required.
+Any operation regarding a game requires the `gameId` in order to identify the game.
+
+    POST /game/{gameId}/players
+    send:
+      { username: "stufkan" }
+    return:
+      { userId: "hash3" }
+
+The `userId` should be supplied as authentication when sending requests to the server after joining a game.
 
 ###Authentication
 blah blah blah
 
-###Game state
+###Game State
 The state of a game can be retrieved provided you have the `gameId`.
 You do not have to be part of a game to retrieve its state - no authentication is required.
 
@@ -38,14 +52,20 @@ This can only happen when the game is in the `setup` state.
     send:
       { state: "started" }
 
+### Game Settings
+The game settings can be modified by posting changes to a setup `resource`.
+Below is an example of all the changes that can be applied to a game.
+Each of these changes is optional.
+
+    PUT /game/{gameId}/setup
+    send:
+      {
+        contributors: [ { name: "mikaelec", active: true }, ... ],
+        excludeMerges: true,
+        lowerCase: false
+      }
+
 ```
-PUT /game/{gameId}/setup
-  return: { contributors: [ { name: "mikaelec", active: true }, ... ], excludeMerges: true, lowerCase: false }
-
-POST /game/{gameId}/players
-  send: { username: "stufkan" }
-  return: { userId: "hash3" }
-
 GET /game/{gameid}/messages
   If-Modified-Since: 07-09-2015 17:15:02
   return: { messages: [  ] }

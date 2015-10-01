@@ -33,7 +33,8 @@ Any operation regarding a game requires the `gameId` in order to identify the ga
 The `userId` should be supplied as authentication when sending requests to the server after joining a game.
 
 ###Authentication
-blah blah blah
+Most requests to a game server requires authentication.
+To authenticate you must supply your `userId` in the `Authentication` header, specifying `GH-Token-Auth` as the authentication scheme.
 
 ### Game Settings
 The game settings can be modified by posting changes to a setup `resource`.

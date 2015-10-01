@@ -120,7 +120,7 @@ The content of setup message is similar to the requests sent when changing game 
       ]
     }
 
-**Name:** player
+**Name:** players
 
 Created when one or more users joins the game.
 The resource represents the name of the users that have joined.

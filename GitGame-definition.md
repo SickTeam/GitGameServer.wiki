@@ -1,7 +1,7 @@
 ###Creating a Game
 Create a new game by posting the owner of the repository, the name of the repository, your username and a GitHub access token that can be used to retrieve commits:
 
-    POST /game
+    POST /games
     send:
       {
         owner: "sw701e14",
@@ -24,7 +24,7 @@ A game can be joined by posting a username to a game.
 To do this the `gameId` is required.
 Any operation regarding a game requires the `gameId` in order to identify the game.
 
-    POST /game/{gameId}/players
+    POST /games/{gameId}/players
     send:
       { username: "stufkan" }
     return:
@@ -41,7 +41,7 @@ The game settings can be modified by posting changes to a setup `resource`.
 Below is an example of all the changes that can be applied to a game.
 Each of these changes is optional.
 
-    PUT /game/{gameId}/setup
+    PUT /games/{gameId}/setup
     send:
       {
         contributors: [ { name: "mikaelec", active: true }, ... ],
@@ -56,26 +56,26 @@ You do not have to be part of a game to retrieve its state - no authentication i
 The state can only be set by the game creator (requiring authentication) and can only by set to the `started` state.
 This can only happen when the game is in the `setup` state.
 
-    GET /game/{gameId}/state
+    GET /games/{gameId}/state
     return one of:
       { state: 'setup' }
       { state: 'started' }
       { state: 'finished' }
 
-    PUT /game/{gameId}/state
+    PUT /games/{gameId}/state
     send:
       { state: "started" }
 
 ###Guessing
 
-    POST /game/{gameId}/rounds/{round}/guesses
+    POST /games/{gameId}/rounds/{round}/guesses
     send: { guess: "mikaelec" }
 
 ### Messages
 Information about a game, and changes to it, can be retrieved through messages.
 All game information is retrieved through messages (though state can be retrieved directly).
 
-    GET /game/{gameid}/messages
+    GET /games/{gameid}/messages
     return: { messages: [ ... ] }
 
 The array of messages returned from a message request are listed below.

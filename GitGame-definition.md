@@ -35,6 +35,19 @@ The `userId` should be supplied as authentication when sending requests to the s
 ###Authentication
 blah blah blah
 
+### Game Settings
+The game settings can be modified by posting changes to a setup `resource`.
+Below is an example of all the changes that can be applied to a game.
+Each of these changes is optional.
+
+    PUT /game/{gameId}/setup
+    send:
+      {
+        contributors: [ { name: "mikaelec", active: true }, ... ],
+        excludeMerges: true,
+        lowerCase: false
+      }
+
 ###Game State
 The state of a game can be retrieved provided you have the `gameId`.
 You do not have to be part of a game to retrieve its state - no authentication is required.
@@ -52,37 +65,107 @@ This can only happen when the game is in the `setup` state.
     send:
       { state: "started" }
 
-### Game Settings
-The game settings can be modified by posting changes to a setup `resource`.
-Below is an example of all the changes that can be applied to a game.
-Each of these changes is optional.
+###Guessing
 
-    PUT /game/{gameId}/setup
-    send:
+    POST /game/{gameId}/rounds/{round}/guesses
+    send: { guess: "mikaelec" }
+
+### Messages
+Information about a game, and changes to it, can be retrieved through messages.
+All game information is retrieved through messages (though state can be retrieved directly).
+
+    GET /game/{gameid}/messages
+    return: { messages: [ ... ] }
+
+The array of messages returned from a message request are listed below.
+Each message is a json object with three properties; `name`, `resource` and `timestamp` where `name` identifies the type of the message, `resource` contains the associated changes to the game and `timestamp` is the point in time when the message was created.
+Below is an example of a message:
+
+    { name: 'state', timestamp: "07-09-2015 17:15:02", resource: { state: "started" } }
+
+Supplying the following header in a message request will only return messages created after the listed time.
+
+    If-Modified-Since: 07-09-2015 17:15:02
+
+Below are all the supported messages.
+Only the value object of each messages resource property is listed.
+For some messages multiple examples are listed.
+
+**Name:** state
+
+Created when the game state has changed.
+The resource represents the new game state.
+
+    { state: "setup" }
+    { state: "started" }
+    { state: "finished" }
+
+**Name:** setup
+
+Created when the game settings has changed.
+The resource represents the game settings that have changed.
+The content of setup message is similar to the requests sent when changing game settings.
+
+    { lowerCase: true }
+    { excludeMerges: true }
+    {
+      contributors:
+      [
+        {
+          name: "username",
+          active: true
+        },
+        ...
+      ]
+    }
+
+**Name:** player
+
+Created when one or more users joins the game.
+The resource represents the name of the users that have joined.
+
+    { usernames: [ "name1", "name2" ] }
+
+**Name:** roundstart
+
+Created when a round of the game starts.
+The resource represents the *changes* introduced by the commit and which round has started.
+
+    {
+      linesAdded: 14,
+      linesRemoved: 12,
+      round: 2
+    }
+
+**Name:** roundguess
+
+Created when a user makes a guess in a single round.
+The resource represents which user guesses and in which round.
+
+    {
+      username: "name",
+      round: 2
+    }
+
+**Name:** rounddone
+
+Created when all users have made their guess for a round.
+The resource represents all information about the round, each guess and the round number.
+
+    {
+      guesses:
+      [
+        {
+          username: "name1",
+          guess: "contributor1"
+        }
+      ],
+      commit:
       {
-        contributors: [ { name: "mikaelec", active: true }, ... ],
-        excludeMerges: true,
-        lowerCase: false
-      }
-
-```
-GET /game/{gameid}/messages
-  If-Modified-Since: 07-09-2015 17:15:02
-  return: { messages: [  ] }
-
-MESSAGES
-All messages have {... timestamp: 07-09-2015 17:16:01 ...}
-{ name: 'state', url: "/game/{gameId}/state", resource: { state: "started" } }
-{ name: "setup", url: "/game/{gameId}/setup", resource: { lowerCase: true } }
-{ name: "player", url: "/game/{gameId}/players", resource: { usernames: [ "malte", "john" ] } }
-{ name: "roundstart", url: "/game/{gameId}/rounds/2", resource: { round: 2 } }
-{ name: "roundguess", url: "/game/{gameId}/rounds/2/guesses", resource: { username: "hans" } }
-{ name: "rounddone", url: "/game/{gameId}/rounds/2", resource: { round: 2 } }
-
-POST /game/{gameId}/rounds/{round}/guesses
-  send: { guess: "mikaelec" }
-GET /game/{gameId}/rounds/{round}/guesses
-  return: [ { name: "mikaelec", hasGuess: true, guess: "mikaelec" } ]
-GET /game/{gameId}/rounds/{round}
-  return: { message: "blah", linesAdded: 14, linesRemoved: 10, comitter: "mikaelec" }
-```
+        contributor: "name",
+        message: "blah...",
+        linesAdded: 14,
+        linesRemoved: 12
+      },
+      round: 2
+    }

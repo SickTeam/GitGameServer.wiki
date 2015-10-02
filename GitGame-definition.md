@@ -122,10 +122,10 @@ The content of setup message is similar to the requests sent when changing game 
 
 **Name:** players
 
-Created when one or more users joins the game.
+Created when a user joins the game.
 The resource represents the name of the users that have joined.
 
-    { usernames: [ "name1", "name2" ] }
+    { username: "name1" }
 
 **Name:** roundstart
 
